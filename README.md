@@ -352,24 +352,7 @@ dos veículos de forma organizada.
     </tbody>
   </table>
 
-# 📫 Contribua
 
-Contribuições para este projeto são bem-vindas! Siga os passos abaixo para começar:
+## Licença
 
-## 1. Clone o Repositório
-
-Primeiro, clone o repositório para a sua máquina local:
-
-1. `git clone https://github.com/pedro-henrique1/estacionamento_api.git`
-2. `git checkout -b feature/NAME`
-3. Siga os padrões de commit
-4. Abra um Pull Request explicando o problema resolvido ou recurso feito, se existir, anexe a captura de tela de
-   modificações visuais e aguarde a revisão!
-
-### Documentações que podem ajudar
-
-[📝 Como criar um Pedido de Puxar](https://www.atlassian.com/br/git/tutorials/making-a-pull-request)
-
-[💾 Commit pattern](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716)
-
-
+Para mais informações, veja o arquivo [LICENSE](LICENSE)
