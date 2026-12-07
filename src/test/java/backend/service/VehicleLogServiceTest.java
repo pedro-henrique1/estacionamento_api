@@ -3,8 +3,10 @@ package backend.service;
 import backend.apiestacionamento.dto.VehicleLogRecord;
 import backend.apiestacionamento.dto.mapper.VehicleLogMapper;
 import backend.apiestacionamento.exception.ParkingFullException;
+import backend.apiestacionamento.model.Vehicle;
 import backend.apiestacionamento.model.VehicleLog;
 import backend.apiestacionamento.repository.VehicleLogRepository;
+import backend.apiestacionamento.repository.VehicleRepository;
 import backend.apiestacionamento.service.EstablishmentService;
 import backend.apiestacionamento.service.VehicleLogService;
 import org.junit.jupiter.api.Test;
@@ -30,6 +32,9 @@ class VehicleLogServiceTest {
     private VehicleLogRepository vehicleLogRepository;
 
     @Mock
+    private VehicleRepository vehicleRepository;
+
+    @Mock
     private VehicleLogMapper vehicleLogMapper;
 
     @Mock
@@ -43,12 +48,18 @@ class VehicleLogServiceTest {
                 LocalDateTime.of(2026, 12, 7, 10, 0), exitTime);
     }
 
+    private Vehicle vehicle(String type) {
+        var vehicle = new Vehicle();
+        vehicle.setType(type);
+        return vehicle;
+    }
+
     @Test
     void shouldSaveVehicleLogWhenParkingHasSpace() {
         var input = vehicleLogRecord(null);
         var entity = new VehicleLog();
+        when(vehicleRepository.findById(2L)).thenReturn(Optional.of(vehicle("Carro")));
         when(establishmentService.isCarParkingFull(1L)).thenReturn(false);
-        when(establishmentService.isMotorcycleParkingFull(1L)).thenReturn(false);
         when(vehicleLogMapper.ToEntityVehicleLog(input)).thenReturn(entity);
 
         var response = vehicleLogService.save(input);
@@ -60,6 +71,7 @@ class VehicleLogServiceTest {
     @Test
     void shouldThrowWhenCarParkingIsFull() {
         var input = vehicleLogRecord(null);
+        when(vehicleRepository.findById(2L)).thenReturn(Optional.of(vehicle("Carro")));
         when(establishmentService.isCarParkingFull(1L)).thenReturn(true);
 
         var exception = assertThrows(ParkingFullException.class,
@@ -72,7 +84,7 @@ class VehicleLogServiceTest {
     @Test
     void shouldThrowWhenMotorcycleParkingIsFull() {
         var input = vehicleLogRecord(null);
-        when(establishmentService.isCarParkingFull(1L)).thenReturn(false);
+        when(vehicleRepository.findById(2L)).thenReturn(Optional.of(vehicle("Moto")));
         when(establishmentService.isMotorcycleParkingFull(1L)).thenReturn(true);
 
         var exception = assertThrows(ParkingFullException.class,
@@ -80,6 +92,21 @@ class VehicleLogServiceTest {
 
         assertEquals("Parking Full", exception.getMessage());
         verifyNoInteractions(vehicleLogRepository, vehicleLogMapper);
+    }
+
+    @Test
+    void shouldAllowCarWhenMotorcycleParkingIsFull() {
+        var input = vehicleLogRecord(null);
+        var entity = new VehicleLog();
+        when(vehicleRepository.findById(2L)).thenReturn(Optional.of(vehicle("Carro")));
+        when(establishmentService.isCarParkingFull(1L)).thenReturn(false);
+        when(vehicleLogMapper.ToEntityVehicleLog(input)).thenReturn(entity);
+
+        var response = vehicleLogService.save(input);
+
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        verify(establishmentService).isCarParkingFull(1L);
+        verify(vehicleLogRepository).save(entity);
     }
 
     @Test

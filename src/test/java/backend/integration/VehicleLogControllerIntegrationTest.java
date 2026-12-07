@@ -126,6 +126,34 @@ class VehicleLogControllerIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void shouldAllowCarEntryWhenMotorcycleParkingIsFull() throws Exception {
+        establishmentEntity.setVacancies_motorcycles(1);
+        establishmentRepository.save(establishmentEntity);
+
+        Vehicle motorcycle = new Vehicle();
+        motorcycle.setMark("Honda");
+        motorcycle.setModel("Biz");
+        motorcycle.setColor("Vermelha");
+        motorcycle.setPlate("DEF-5678");
+        motorcycle.setType("Moto");
+        motorcycle.setEstablishment(establishmentEntity);
+        motorcycle = vehicleRepository.save(motorcycle);
+
+        VehicleLog motorcycleLog = new VehicleLog();
+        motorcycleLog.setEstablishment(establishmentEntity);
+        motorcycleLog.setVehicle(motorcycle);
+        motorcycleLog.setEntryTime(LocalDateTime.of(2026, 12, 7, 9, 0));
+        vehicleLogRepository.save(motorcycleLog);
+
+        LocalDateTime carEntryTime = LocalDateTime.of(2026, 12, 7, 10, 0);
+        mockMvc.perform(post("/log")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(vehicleLogJson(
+                                establishmentId, vehicleEntity.getId(), carEntryTime, null)))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
     void shouldUpdateExitTime() throws Exception {
         LocalDateTime entryTime = LocalDateTime.of(2026, 12, 7, 10, 0);
         LocalDateTime exitTime = LocalDateTime.of(2026, 12, 7, 12, 30);
