@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -27,12 +28,12 @@ public class EstablishmentService {
     }
 
     public EstablishmentRecord creatEstablishment(EstablishmentRecord establishment) {
-        if (establishment == null && !establishmentRepository.existsByCnpj(establishment.cnpj())) {
+        if (establishment == null || establishmentRepository.existsByCnpj(establishment.cnpj())) {
             throw new EstablishmentCreationException();
         }
 
         Establishment saveEstablishment = establishmentRepository
-                .save(establishmentMapper.ToEntityEstablishment(establishment));
+            .save(Objects.requireNonNull(establishmentMapper.ToEntityEstablishment(establishment)));
         return establishmentMapper.establishmentToDTO(saveEstablishment);
     }
 
