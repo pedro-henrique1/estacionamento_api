@@ -7,7 +7,6 @@ import backend.apiestacionamento.model.Vehicle;
 import backend.apiestacionamento.model.VehicleLog;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
 import static org.mapstruct.MappingConstants.ComponentModel.SPRING;

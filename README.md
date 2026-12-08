@@ -4,7 +4,7 @@
 [sql]:https://img.shields.io/badge/Postgresql-%234169E1?style=for-the-badge&logo=postgresql&logoColor=white&color=%234169E1
 [postman]:https://img.shields.io/badge/postman-%23FF6C37?style=for-the-badge&logo=postman&logoColor=white
 [license]:https://img.shields.io/github/license/pedro-henrique1/estacionamento_api?style=for-the-badge
-[pipeline]: https://img.shields.io/github/actions/workflow/status/pedro-henrique1/estacionamento_api/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=pipeline
+[pipeline]: https://img.shields.io/github/actions/workflow/status/pedro-henrique1/estacionamento_api/ci.yml?branch=master&style=for-the-badge&logo=githubactions&logoColor=white&label=pipeline
 
 
 
