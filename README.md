@@ -1,10 +1,11 @@
-
 [JAVA_BADGE]:https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white
 [SPRING_BADGE]: https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white
 [Docker]:https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white
 [sql]:https://img.shields.io/badge/Postgresql-%234169E1?style=for-the-badge&logo=postgresql&logoColor=white&color=%234169E1
 [postman]:https://img.shields.io/badge/postman-%23FF6C37?style=for-the-badge&logo=postman&logoColor=white
 [license]:https://img.shields.io/github/license/pedro-henrique1/estacionamento_api?style=for-the-badge
+[pipeline]: https://img.shields.io/github/actions/workflow/status/pedro-henrique1/estacionamento_api/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=pipeline
+
 
 
 
@@ -16,6 +17,7 @@
 ![][sql]
 ![][postman]
 ![][license]
+![][pipeline]
 
 A API de Gerenciamento de Estacionamento é uma solução desenvolvida para facilitar o controle de estabelecimentos de
 estacionamento de carros e motos. A API permite o cadastro de empresas e veículos, além de gerenciar a entrada e saída
