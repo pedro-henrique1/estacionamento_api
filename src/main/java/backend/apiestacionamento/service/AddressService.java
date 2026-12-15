@@ -31,7 +31,6 @@ public class AddressService {
         Addresses address = addressesRepository.findById(addresseRecord.id()).orElseThrow(() -> new RuntimeException("error"));
         addresseMappper.updateAddressesFromDto(addresseRecord, address);
         addressesRepository.save(address);
-        addresseMappper.AddressesToDto(address);
     }
 
     public AddresseRecord getAddressById(Integer id) {
