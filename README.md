@@ -5,7 +5,7 @@
 [postman]:https://img.shields.io/badge/postman-%23FF6C37?style=for-the-badge&logo=postman&logoColor=white
 [license]:https://img.shields.io/github/license/pedro-henrique1/estacionamento_api?style=for-the-badge
 [pipeline]: https://img.shields.io/github/actions/workflow/status/pedro-henrique1/estacionamento_api/ci.yml?branch=master&style=for-the-badge&logo=githubactions&logoColor=white&label=pipeline
-[coverage]: https://img.shields.io/codecov/c/github/pedro-henrique1/estacionamento_api/master?style=for-the-badge&logo=codecov&logoColor=white&label=coverage
+[coverage]: https://img.shields.io/sonar/coverage/pedro-henrique1_estacionamento_api?server=https%3A%2F%2Fsonarcloud.io&style=for-the-badge&logo=sonarcloud&logoColor=white&label=coverage
 [quality-gate]: https://img.shields.io/sonar/quality_gate/pedro-henrique1_estacionamento_api?server=https%3A%2F%2Fsonarcloud.io&style=for-the-badge&logo=sonarcloud&logoColor=white&label=quality%20gate
 
 
@@ -20,7 +20,7 @@
 ![][postman]
 ![][license]
 ![][pipeline]
-[![][coverage]](https://codecov.io/gh/pedro-henrique1/estacionamento_api)
+[![][coverage]](https://sonarcloud.io/component_measures?id=pedro-henrique1_estacionamento_api&metric=coverage)
 [![][quality-gate]](https://sonarcloud.io/summary/new_code?id=pedro-henrique1_estacionamento_api)
 
 A API de Gerenciamento de Estacionamento é uma solução desenvolvida para facilitar o controle de estabelecimentos de
