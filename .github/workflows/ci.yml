@@ -59,3 +59,40 @@ jobs:
           name: surefire-reports
           path: target/surefire-reports/
           if-no-files-found: ignore
+
+  docker:
+    name: Docker & Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: 1. Validar configuração do Docker Compose
+        run: docker compose config -q
+
+      - name: 2. Subir PostgreSQL
+        run: docker compose up -d --wait db
+
+      - name: 3. Build da imagem Docker da aplicação
+        run: docker compose build server
+
+      - name: 4. Smoke Test (/actuator/health)
+        run: |
+          docker compose up -d server
+          for i in $(seq 1 30); do
+            if response=$(curl -sf http://localhost:8080/actuator/health) && echo "$response" | grep -q '"status":"UP"'; then
+              echo "API respondeu com sucesso: $response"
+              exit 0
+            fi
+            echo "Aguardando API iniciar (tentativa $i/30)..."
+            sleep 2
+          done
+          echo "Smoke test falhou. Logs dos containers:"
+          docker compose logs
+          exit 1
+
+      - name: Limpar containers e volumes
+        if: always()
+        run: docker compose down -v
